@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard | ToKa Fitness </title>
+</head>
+<body>
+
+    <h1> ToKa Fitness Dashboard </h1>
+
+    <h2> Welcome, {{ logged_in_user.full_name }}!</h2>
+
+    <p> Your Membership:
+
+        <strong> {{ logged_in_user.membership_type|upper }} </strong>
+
+
+    </p>
+
+    <h3> What would you like to do?</h3>
+
+
+    <ul>
+
+        <li>Brows fitness information and advice</li>
+        <li> Explore training content</li>
+        <li> Create workout plans</li>
+        <li> Create eating plans</li>
+        <li> Visit the community </li>
+        <li> Change the accessibilty settings </li>
+
+    </ul>
+
+
+    <a href="{{url_for('logout') }}"> Logout </a>
+
+    <br><br><br>
+
+
+    <h2>Browse fitness information and advice</h2>
+
+        <a href="{{ url_for('content_library') }}">
+            Explore the Content Library
+        </a>
+
+
+
+</body>
+
+</html>

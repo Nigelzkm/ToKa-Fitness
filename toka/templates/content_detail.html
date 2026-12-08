@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ content.title }} | ToKa Fitness</title>
+</head>
+
+<body>
+
+    <h1>{{ content.title }}</h1>
+
+    <p>Category: {{ content.category }}</p>
+
+    <p>Content type: {{ content.content_type }}</p>
+
+    <hr>
+
+    <p>{{ content.content_body }}</p>
+
+    {% if content.content_type == "video" %}
+
+        <p>Video resource: A video link can be added by the administrator.</p>
+
+    {% endif %}
+
+    <a href="{{ url_for('content_library') }}">Back to Library</a>
+
+</body>
+
+</html>

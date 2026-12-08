@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fitness Library | ToKa Fitness</title>
+</head>
+
+<body>
+
+    <h1>ToKa Fitness Content Library</h1>
+
+    <p>Fitness advice, training support and healthy living.</p>
+
+    <form method="GET">
+
+        <input
+            type="search"
+            name="q"
+            value="{{ search }}"
+            placeholder="Search for content..."
+        >
+
+        <button type="submit">Search</button>
+
+    </form>
+
+    <hr>
+
+    {% for item in contents %}
+
+        <article>
+
+            <h2>{{ item.title }}</h2>
+
+            <p>Category: {{ item.category }}</p>
+
+            <p>Type: {{ item.content_type }}</p>
+
+            {% if item.access_level == "premium" and not is_paid_member %}
+
+                <p><strong>Premium content - Upgrade required</strong></p>
+
+            {% else %}
+
+                <p>Access: {{ item.access_level|upper }}</p>
+
+                <a href="{{ url_for('content_detail', content_id=item.content_id) }}">
+                    View content
+                </a>
+
+            {% endif %}
+
+        </article>
+
+        <hr>
+
+    {% else %}
+
+        <p>No content found.</p>
+
+    {% endfor %}
+
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+</body>
+
+</html>
